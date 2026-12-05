@@ -66,4 +66,13 @@ Entry fee: $0 (free)
   not whitespace-only, no trailing newline — PASSES the 1–160 char gate.
 - main.py: stdlib only (`import os`), parses OK, no network, no clock,
   no local imports.
-- Kit check: see result in the parent report (run below).
+- Kit check (`node cli/makefun.mjs check --kit . --repo . --json`, commit
+  d3a6aa9): 24 checks — 4 PASS (competition_open, snapshot, license_osi,
+  entrypoint), 1 FAIL (transcripts_present — no --transcripts bundle given;
+  bundle is made at submit time by the parent, NOT faked here), 14 SKIP
+  (all transcript-dependent, no session parsed), 5 SUBMISSION-phase
+  (repo_public, repo_owner, repo_created_after_open, commit_in_repo,
+  duplicate_snapshot — all resolve once the Public GitHub repo is created
+  and this commit is pushed). No locally-fixable failure. Local git repo
+  initialised in the entry folder, commit d3a6aa92953749c4852c2867e495d9bbe513c834,
+  ready to push once the repo exists.
